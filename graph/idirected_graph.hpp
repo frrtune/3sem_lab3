@@ -1,7 +1,6 @@
 #pragma once
 #include <stddef.h>
 
-// Общий интерфейс чтения графа. Вершины пронумерованы от 0 до GetVertexCount() - 1.
 template <class Weight> struct Edge {
     size_t to = 0;
     Weight cost{};
