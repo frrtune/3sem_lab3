@@ -1,0 +1,13 @@
+add_executable(lab3_tests tests.cpp)
+target_link_libraries(lab3_tests PRIVATE hotel)
+add_test(NAME hotel_tests COMMAND lab3_tests)
+if(BUILD_GUI)
+  add_executable(gui_test gui_test.cpp)
+  target_link_libraries(gui_test PRIVATE hotel_ui)
+  add_test(NAME gui_smoke COMMAND gui_test)
+  set_tests_properties(gui_smoke PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+endif()
+
+add_executable(graph_tests graph_tests.cpp)
+target_link_libraries(graph_tests PRIVATE graph)
+add_test(NAME directed_graph_tests COMMAND graph_tests)
